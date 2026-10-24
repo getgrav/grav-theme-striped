@@ -21,11 +21,14 @@
 			$document = $(document);
 
 		// Disable animations/transitions until the page has loaded.
-			$body.addClass('is-loading');
+			// jQuery 3 runs ready handlers asynchronously, so the load event may already have fired.
+			if (document.readyState !== 'complete') {
+				$body.addClass('is-loading');
 
-			$window.on('load', function() {
-				$body.removeClass('is-loading');
-			});
+				$window.on('load', function() {
+					$body.removeClass('is-loading');
+				});
+			}
 
 		// Fix: Placeholder polyfill.
 			$('form').placeholder();
